@@ -1,0 +1,100 @@
+#!/usr/sbin/nft -f
+
+#
+# nftables configuration
+#
+# Philosophy
+# ----------
+# - IPv4 only
+# - Default deny for incoming traffic
+# - Default allow for outgoing traffic
+# - Explicitly allow only required services
+#
+
+flush ruleset
+
+#
+# Service ports
+#
+define IMMICH_PORT          = 2283
+define SYNCTHING_GUI_PORT   = 8384
+define SYNCTHING_SYNC_PORT  = 22000
+define SYNCTHING_DISCOVERY  = 21027
+define LOCALSEND_PORT       = 53317
+
+table ip filter {
+
+    #
+    # Incoming traffic
+    #
+    chain input {
+        type filter hook input priority filter;
+        policy drop;
+
+        #
+        # Allow traffic on the loopback interface.
+        #
+        iifname "lo" accept
+
+        #
+        # Allow packets belonging to established and related connections.
+        #
+        ct state established,related accept
+
+        #
+        # Allow ICMP (ping, Path MTU Discovery, diagnostics).
+        #
+        ip protocol icmp accept
+
+        #
+        # Allow all authenticated Tailscale traffic.
+        #
+        iifname "tailscale0" accept
+
+        #
+        # Immich
+        #
+        tcp dport $IMMICH_PORT accept
+
+        #
+        # Syncthing
+        #
+
+        # Web UI
+        tcp dport $SYNCTHING_GUI_PORT accept
+
+        # Device synchronization
+        tcp dport $SYNCTHING_SYNC_PORT accept
+        udp dport $SYNCTHING_SYNC_PORT accept
+
+        # Local discovery
+        udp dport $SYNCTHING_DISCOVERY accept
+
+        #
+        # LocalSend
+        #
+        tcp dport $LOCALSEND_PORT accept
+        udp dport $LOCALSEND_PORT accept
+
+        #
+        # Count dropped packets for troubleshooting.
+        #
+        counter drop
+    }
+
+    #
+    # Forwarded traffic
+    #
+    chain forward {
+        type filter hook forward priority filter;
+        policy drop;
+    }
+
+    #
+    # Outgoing traffic
+    #
+    chain output {
+        type filter hook output priority filter;
+        policy accept;
+    }
+}

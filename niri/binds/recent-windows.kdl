@@ -1,0 +1,30 @@
+//
+// Recent Windows
+//
+
+recent-windows {
+
+    binds {
+
+        // Recent Current Workspace
+        Mod+Tab {
+            next-window scope="workspace";
+        }
+
+        // Recent All Workspaces
+        Alt+Tab {
+            next-window scope="all";
+        }
+    }
+
+    highlight {
+        
+        padding 8
+
+        corner-radius 10
+
+        active-color "#6495ED"
+    
+    }
+
+}

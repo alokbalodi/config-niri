@@ -1,0 +1,11 @@
+catppuccin-gtk-theme-mocha
+catppuccin-qt5ct-git
+catppuccin-sddm-theme-mocha
+envycontrol
+kvantum-theme-catppuccin-git
+localsend-bin
+niri-float-sticky
+nirius
+qimgv
+rate-mirrors-bin
+spotify
