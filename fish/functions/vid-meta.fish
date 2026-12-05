@@ -1,4 +1,6 @@
 function vid-meta --description "Strip metadata from common video formats while preserving streams and filenames"
+    set failed 0
+
     for f in *.{mkv,mp4,mov,m4v,avi,webm,ts,m2ts}
         test -f "$f"; or continue
 
@@ -13,12 +15,15 @@ function vid-meta --description "Strip metadata from common video formats while 
             -c copy \
             "$tmp"
 
-        if test $status -eq 0
-            mv "$tmp" "$f"
+        if test $status -eq 0 -a -s "$tmp"
+            mv -f "$tmp" "$f"
             echo "✓ $f"
         else
             rm -f "$tmp"
             echo "✗ Failed: $f"
+            set failed 1
         end
     end
+
+    return $failed
 end

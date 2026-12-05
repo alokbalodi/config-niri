@@ -1,5 +1,5 @@
-function ytdlp-sub --description 'Download subtitles only (clean)'
-    yt-dlp \
+function ytdlp-sub --description "Download subtitles only (clean)"
+    command yt-dlp \
         --skip-download \
         --write-subs \
         --write-auto-subs \
@@ -7,4 +7,6 @@ function ytdlp-sub --description 'Download subtitles only (clean)'
         --sub-format srt \
         -o "%(title)s.%(ext)s" \
         $argv
+
+    return $status
 end
