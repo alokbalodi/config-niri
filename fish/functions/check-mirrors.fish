@@ -15,19 +15,27 @@ function check-mirrors
         echo "Server = https://fastly.mirror.pkgbuild.com/\$repo/os/\$arch"
         echo
 
-        echo "## Preferred Asia mirrors"
+        echo "## Preferred India mirrors"
+        grep 'archlinux.kushwanthreddy.com' $TMPFILE
+        grep 'mirror.maa.albony.in' $TMPFILE
         grep 'in.arch.niranjan.co' $TMPFILE
+
+        echo
+        echo "## Preferred Asia mirrors"
         grep 'sg.arch.niranjan.co' $TMPFILE
         grep 'mirror.xtom.com.hk' $TMPFILE
         grep 'mirror-hk.koddos.net' $TMPFILE
-        grep 'mirrors.aliyun.com' $TMPFILE
         grep 'mirror.osbeck.com' $TMPFILE
+        grep 'mirrors.aliyun.com' $TMPFILE
+        grep 'mirrors.nepalicloud.com' $TMPFILE
+        grep 'mirror.krfoss.org' $TMPFILE
+        grep 'mirrors.logal.dev' $TMPFILE
         grep 'archlinux.mirror.server24.net' $TMPFILE
 
         echo
         echo "## Additional fast mirrors"
         grep '^Server' $TMPFILE \
-            | grep -vE 'fastly|niranjan|xtom|koddos|aliyun|osbeck|server24' \
+            | grep -vE 'fastly|kushwanthreddy|maa\.albony|niranjan|xtom|koddos|osbeck|aliyun|nepalicloud|krfoss|logal|server24' \
             | head -n 5
     end | sudo tee /etc/pacman.d/mirrorlist >/dev/null
 
